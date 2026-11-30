@@ -3,8 +3,16 @@ import { PRODUCTS } from "@/data/catalog";
 import { ProductCard } from "@/components/ProductCard";
 
 export default function PromoPage() {
+  const hiddenPromoProductNames = new Set([
+    "Eau de Parfum Santal & Teh Putih 50ml",
+    "Retinol Bakuchiol Night Oil 20ml",
+    "Pouch Kosmetik Kulit Sintetis Travel",
+  ]);
   const saleProducts = PRODUCTS.filter(
-    (p) => p.originalPrice && p.originalPrice > p.price
+    (p) =>
+      p.originalPrice &&
+      p.originalPrice > p.price &&
+      !hiddenPromoProductNames.has(p.name)
   );
 
   return (
