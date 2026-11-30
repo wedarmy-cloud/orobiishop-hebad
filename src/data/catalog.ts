@@ -1261,7 +1261,7 @@ export const HERO_SLIDES = [
     title: "Owh ini ceunah Agency slebew melebew",
     subtitle: "cari tau tentang orang orang hebad ini",
     ctaLabel: "HAYUUUKKK..",
-    ctaHref: "http://localhost:3000/thread#panduan-capsule-wardrobe-berkelanjutan",
+    ctaHref: "/thread#panduan-capsule-wardrobe-berkelanjutan",
     image: "/orobiishop-hero-team.webp",
   },
 ];
