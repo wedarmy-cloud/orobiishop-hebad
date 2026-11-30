@@ -23,7 +23,7 @@ function AccountContent() {
   const initialTab = searchParams.get("tab") || "profile";
   const [tab, setTab] = useState(initialTab);
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
-  const [email, setEmail] = useState("rania@kainku.id");
+  const [email, setEmail] = useState("buyerorobi@gmail.com");
   const [password, setPassword] = useState("123456");
   const [nameInput, setNameInput] = useState("");
   const [authError, setAuthError] = useState("");

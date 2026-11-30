@@ -14,7 +14,7 @@ export function HeroCarousel() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
+    }, 7000);
     return () => clearInterval(timer);
   }, []);
 
@@ -126,12 +126,36 @@ export function ProductCarouselSection({
   products,
 }: ProductCarouselSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
 
   const scroll = (dir: "left" | "right") => {
     if (!scrollRef.current) return;
     const offset = dir === "left" ? -340 : 340;
     scrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    if (products.length < 2 || isHovered || hasFocus) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      const carousel = scrollRef.current;
+      if (!carousel || carousel.scrollWidth <= carousel.clientWidth) return;
+
+      const firstCard = carousel.firstElementChild as HTMLElement | null;
+      const step = (firstCard?.offsetWidth ?? 324) + 16;
+      const lastScrollPosition = carousel.scrollWidth - carousel.clientWidth;
+
+      if (carousel.scrollLeft >= lastScrollPosition - step / 2) {
+        carousel.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        carousel.scrollBy({ left: step, behavior: "smooth" });
+      }
+    }, 7000);
+
+    return () => window.clearInterval(timer);
+  }, [hasFocus, isHovered, products.length]);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -174,7 +198,17 @@ export function ProductCarouselSection({
 
       <div
         ref={scrollRef}
+        aria-label={`${title} produk`}
+        aria-roledescription="carousel"
         className="no-scrollbar flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocusCapture={() => setHasFocus(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setHasFocus(false);
+          }
+        }}
       >
         {products.map((product) => (
           <div

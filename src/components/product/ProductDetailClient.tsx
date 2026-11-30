@@ -18,7 +18,7 @@ import { calculateDiscountPercent, cn, formatRupiah } from "@/lib/utils";
 import { useCartStore } from "@/store/cartStore";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useUserStore } from "@/store/userStore";
-import { PRODUCTS } from "@/data/catalog";
+import { CATEGORIES, PRODUCTS } from "@/data/catalog";
 import { ProductCard } from "@/components/ProductCard";
 
 interface ProductDetailClientProps {
@@ -44,6 +44,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const { recentlyViewedIds, recordProductView } = useUserStore();
 
   const isWishlisted = hasProduct(product.id);
+  const categoryName =
+    CATEGORIES.find((category) => category.slug === product.category)?.name ??
+    product.category;
   const discountPercent = calculateDiscountPercent(
     product.price,
     product.originalPrice
@@ -80,8 +83,14 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
     }
   };
 
+  const isStickerProduct = (item: Product) =>
+    item.tags.some((tag) => tag.toLowerCase().includes("sticker"));
   const similarProducts = PRODUCTS.filter(
-    (p) => p.category === product.category && p.id !== product.id
+    (p) =>
+      p.id !== product.id &&
+      (isStickerProduct(product)
+        ? isStickerProduct(p)
+        : p.category === product.category)
   ).slice(0, 4);
 
   const recentlyViewedProducts = recentlyViewedIds
@@ -102,7 +111,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           href={`/kategori/${product.category}`}
           className="capitalize hover:text-[#141414]"
         >
-          {product.category}
+          {categoryName}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="font-semibold text-[#141414] line-clamp-1">
@@ -173,15 +182,19 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
           {/* Rating */}
           <div className="mt-2.5 flex items-center gap-2 text-xs text-[#6B6B6B]">
-            <div className="flex items-center gap-1 font-bold text-[#141414]">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-              <span>{product.rating}</span>
-            </div>
-            <span>•</span>
-            <a href="#ulasan" className="underline hover:text-[#141414]">
-              {product.reviewCount} ulasan terverifikasi
-            </a>
-            <span>•</span>
+            {product.reviewCount > 0 && (
+              <>
+                <div className="flex items-center gap-1 font-bold text-[#141414]">
+                  <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  <span>{product.rating}</span>
+                </div>
+                <span>•</span>
+                <a href="#ulasan" className="underline hover:text-[#141414]">
+                  {product.reviewCount} ulasan terverifikasi
+                </a>
+                <span>•</span>
+              </>
+            )}
             <span className="text-[#3D6352] font-semibold">
               Stok tersedia ({product.stock})
             </span>
@@ -210,18 +223,26 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               )}
             </div>
             <p className="mt-2 text-xs text-[#6B6B6B]">
-              Cicilan 0% mulai{" "}
-              <span className="font-semibold text-[#141414]">
-                {formatRupiah(Math.round(product.price / 3))} / bulan
-              </span>{" "}
-              • Gunakan kode <span className="font-bold text-[#141414]">OROBIISHOP15</span>
+              {product.priceUnit ? (
+                <>Harga {product.priceUnit}</>
+              ) : (
+                <>
+                  Cicilan 0% mulai{" "}
+                  <span className="font-semibold text-[#141414]">
+                    {formatRupiah(Math.round(product.price / 3))} / bulan
+                  </span>
+                </>
+              )}{" "}
+              • Gunakan kode{" "}
+              <span className="font-bold text-[#141414]">OROBIISHOP15</span>
             </p>
           </div>
 
           {/* Color Selector */}
           <div className="mt-5">
             <p className="text-xs font-bold uppercase tracking-wider text-[#141414]">
-              Warna: <span className="font-normal text-[#6B6B6B]">{selectedColor}</span>
+              {product.variantLabel ?? "Warna"}:{" "}
+              <span className="font-normal text-[#6B6B6B]">{selectedColor}</span>
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2.5">
               {product.colors.map((c) => (
@@ -229,7 +250,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   key={c.name}
                   type="button"
                   onClick={() => setSelectedColor(c.name)}
-                  aria-label={`Pilih warna ${c.name}`}
+                  aria-label={`Pilih ${product.variantLabel ?? "warna"} ${c.name}`}
                   className={cn(
                     "flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium",
                     selectedColor === c.name
@@ -251,7 +272,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           <div className="mt-5">
             <div className="flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-wider text-[#141414]">
-                Ukuran: <span className="font-normal text-[#6B6B6B]">{selectedSize}</span>
+                {product.sizeLabel ?? "Ukuran"}:{" "}
+                <span className="font-normal text-[#6B6B6B]">{selectedSize}</span>
               </p>
               <button
                 type="button"
@@ -390,43 +412,49 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
         <h2 className="text-xl font-bold text-[#141414]">
           Ulasan Pelanggan ({product.reviewCount})
         </h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {product.reviews.map((rev) => (
-            <div
-              key={rev.id}
-              className="border border-[#E7E5E0] bg-[#FAF9F6] p-4"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={cn(
-                        "h-3.5 w-3.5",
-                        i < rev.rating
-                          ? "fill-amber-400 text-amber-400"
-                          : "text-[#D4D1C9]"
-                      )}
-                    />
-                  ))}
+        {product.reviews.length > 0 ? (
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {product.reviews.map((rev) => (
+              <div
+                key={rev.id}
+                className="border border-[#E7E5E0] bg-[#FAF9F6] p-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={cn(
+                          "h-3.5 w-3.5",
+                          i < rev.rating
+                            ? "fill-amber-400 text-amber-400"
+                            : "text-[#D4D1C9]"
+                        )}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs text-[#6B6B6B]">{rev.date}</span>
                 </div>
-                <span className="text-xs text-[#6B6B6B]">{rev.date}</span>
-              </div>
-              <p className="mt-2.5 text-sm text-[#141414]">{rev.comment}</p>
-              <div className="mt-3 flex items-center gap-2 text-xs text-[#6B6B6B]">
-                <span className="font-semibold text-[#141414]">
-                  {rev.author}
-                </span>
-                {rev.verified && (
-                  <span className="inline-flex items-center gap-0.5 text-[#3D6352]">
-                    <Check className="h-3 w-3" /> Pembeli Terverifikasi
+                <p className="mt-2.5 text-sm text-[#141414]">{rev.comment}</p>
+                <div className="mt-3 flex items-center gap-2 text-xs text-[#6B6B6B]">
+                  <span className="font-semibold text-[#141414]">
+                    {rev.author}
                   </span>
-                )}
-                <span>• Ukuran {rev.sizePurchased}</span>
+                  {rev.verified && (
+                    <span className="inline-flex items-center gap-0.5 text-[#3D6352]">
+                      <Check className="h-3 w-3" /> Pembeli Terverifikasi
+                    </span>
+                  )}
+                  <span>• Ukuran {rev.sizePurchased}</span>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-5 text-sm text-[#6B6B6B]">
+            Belum ada ulasan untuk produk ini.
+          </p>
+        )}
       </section>
 
       {/* Produk Serupa */}
@@ -463,7 +491,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           <div className="w-full max-w-lg rounded-lg bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#E7E5E0] pb-3">
               <h3 className="text-base font-bold text-[#141414]">
-                Panduan Ukuran Orobiishop
+                {product.sizeGuideTitle ??
+                  (product.sizeGuide ? "Panduan Diameter Pin" : "Panduan Ukuran Orobiishop")}
               </h3>
               <button
                 type="button"
@@ -473,7 +502,14 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="mt-4 overflow-x-auto">
+            {product.sizeGuide ? (
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[#4A4A4A]">
+                {product.sizeGuide.map((guide) => (
+                  <li key={guide}>{guide}</li>
+                ))}
+              </ul>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#FAF9F6] text-[#141414]">
                   <tr>
@@ -499,10 +535,13 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   ))}
                 </tbody>
               </table>
-            </div>
+              </div>
+            )}
             <p className="mt-3 text-xs text-[#6B6B6B]">
-              Toleransi ukuran ±1–2 cm. Untuk sepatu, ukur panjang telapak kaki
-              dari tumit hingga ujung jari terpanjang.
+              {product.sizeGuideNote ??
+                (product.sizeGuide
+                  ? "Diameter diukur dari sisi ke sisi melewati bagian tengah pin."
+                  : "Toleransi ukuran ±1–2 cm. Untuk sepatu, ukur panjang telapak kaki dari tumit hingga ujung jari terpanjang.")}
             </p>
           </div>
         </div>

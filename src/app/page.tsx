@@ -13,6 +13,7 @@ import {
   EDITORIAL_ARTICLES,
   PRODUCTS,
 } from "@/data/catalog";
+import { EditorialText } from "@/components/EditorialText";
 import {
   HeroCarousel,
   PopularSearchesSection,
@@ -311,7 +312,7 @@ export default function HomePage() {
               THREAD BY OROBIISHOP
             </span>
             <h2 className="mt-1 text-xl font-bold tracking-tight text-[#141414] sm:text-2xl">
-              Inspirasi Gaya & Tips Fashion
+              Inspirasi Merch, Tips Koleksi
             </h2>
           </div>
           <Link
@@ -346,7 +347,10 @@ export default function HomePage() {
                   {article.title}
                 </h3>
                 <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6B6B6B]">
-                  {article.excerpt}
+                  <EditorialText
+                    text={article.excerpt}
+                    boldTerms={article.boldTerms}
+                  />
                 </p>
               </div>
             </Link>

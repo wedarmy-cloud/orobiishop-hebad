@@ -1,5 +1,6 @@
 import React from "react";
 import { EDITORIAL_ARTICLES } from "@/data/catalog";
+import { EditorialText } from "@/components/EditorialText";
 
 export default function ThreadBlogPage() {
   return (
@@ -9,7 +10,7 @@ export default function ThreadBlogPage() {
           THREAD BY OROBIISHOP
         </span>
         <h1 className="mt-1.5 text-3xl font-bold text-[#141414]">
-          Jurnal Gaya, Tren & Keberlanjutan
+          Catatan Kreatif, Tren Merch & Tips Koleksi
         </h1>
         <p className="mt-2 text-sm text-[#6B6B6B]">
           Kurasi artikel panduan padupadan, kisah di balik wastra Nusantara,
@@ -44,7 +45,12 @@ export default function ThreadBlogPage() {
               </h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#4A4A4A]">
                 {article.content.map((para, idx) => (
-                  <p key={idx}>{para}</p>
+                  <p key={idx}>
+                    <EditorialText
+                      text={para}
+                      boldTerms={article.boldTerms}
+                    />
+                  </p>
                 ))}
               </div>
             </div>

@@ -173,10 +173,55 @@ export const BRANDS: Brand[] = [
     featured: false,
     origin: "Malang",
   },
+  {
+    slug: "chibi-series",
+    name: "CHIBI SERIES",
+    tagline: "Pin Button Hologram Karakter",
+    description:
+      "Koleksi pin button chibi dengan desain karakter dan finishing hologram.",
+    logoText: "CHIBI SERIES",
+    image: "/orobiishop-product-midi-dress-batik-parang-modern.jpg",
+    featured: false,
+    origin: "Indonesia",
+  },
+  {
+    slug: "pop-idol-series",
+    name: "POP & IDOL SERIES",
+    tagline: "Pin Button & Badge Pop Culture",
+    description:
+      "Koleksi pin button bertema pop culture dengan pilihan desain dan diameter.",
+    logoText: "POP & IDOL",
+    image: "/orobiishop-product-blazer-oversized-oat.jpg",
+    featured: false,
+    origin: "Indonesia",
+  },
+  {
+    slug: "chibi-sticker-series",
+    name: "CHIBI STICKER SERIES",
+    tagline: "Stiker Karakter Chibi",
+    description:
+      "Koleksi stiker karakter chibi dalam beragam bentuk, pose, dan finishing.",
+    logoText: "CHIBI STICKER",
+    image: "/orobiishop-product-outer-kebaya-kontemporer.jpg",
+    featured: false,
+    origin: "Indonesia",
+  },
+  {
+    slug: "illustration-series",
+    name: "ILLUSTRATION SERIES",
+    tagline: "Die-Cut Sticker Ilustrasi Original",
+    description:
+      "Koleksi stiker die-cut ilustrasi dengan palet warna dan bentuk yang khas.",
+    logoText: "ILLUSTRATION",
+    image: "/orobiishop-product-jaket-harrington-anti-air.jpg",
+    featured: false,
+    origin: "Indonesia",
+  },
 ];
 
 interface SeedProduct {
   name: string;
+  slug?: string;
   brandSlug: string;
   category: Category["slug"];
   subcategory: Product["subcategory"];
@@ -186,6 +231,20 @@ interface SeedProduct {
   isBestSeller?: boolean;
   isEco?: boolean;
   isLimitedEdition?: boolean;
+  image?: string;
+  colors?: Product["colors"];
+  sizes?: string[];
+  variantLabel?: string;
+  sizeLabel?: string;
+  priceUnit?: string;
+  sizeGuide?: string[];
+  sizeGuideTitle?: string;
+  sizeGuideNote?: string;
+  description?: string;
+  careDetails?: string[];
+  rating?: number;
+  reviewCount?: number;
+  reviews?: Product["reviews"];
   material: string;
   tags: string[];
 }
@@ -216,15 +275,39 @@ const RAW_PRODUCTS: SeedProduct[] = [
     tags: ["Baju Gamis", "Modest", "Lebaran", "Tencel"],
   },
   {
-    name: "Midi Dress Batik Parang Modern",
-    brandSlug: "tenun-raya",
-    category: "wanita",
-    subcategory: "Batik",
-    price: 489000,
-    originalPrice: 599000,
+    name: "Pin Button Hologram Chibi Character",
+    slug: "midi-dress-batik-parang-modern-3",
+    brandSlug: "chibi-series",
+    category: "pria",
+    subcategory: "Aksesoris",
+    price: 18000,
     isNew: true,
-    material: "Katun Primisima Batik Cap",
-    tags: ["Batik", "Dress", "Kondangan"],
+    image: "/orobiishop-product-midi-dress-batik-parang-modern.jpg",
+    colors: [
+      { name: "Varian A (Pink)", hex: "#E78AAA" },
+      { name: "Varian B (Classic)", hex: "#7C7668" },
+    ],
+    sizes: ["32 mm", "44 mm", "58 mm"],
+    variantLabel: "Desain",
+    sizeLabel: "Diameter pin",
+    priceUnit: "per pcs",
+    sizeGuide: [
+      "32 mm — pin kecil dengan tampilan yang ringkas.",
+      "44 mm — ukuran sedang untuk ilustrasi yang lebih terlihat.",
+      "58 mm — ukuran besar agar detail karakter lebih menonjol.",
+    ],
+    material: "Logam dengan finishing hologram",
+    description:
+      "Pin button karakter chibi dengan finishing hologram pink. Cocok untuk memberi sentuhan personal pada tas, pouch, atau jaket. Harga tertera untuk satu pcs.",
+    careDetails: [
+      "Hindari terkena air dan bahan kimia secara langsung.",
+      "Lap permukaan pin dengan kain lembut dan kering.",
+      "Simpan di tempat sejuk dan kering agar finishing tetap terjaga.",
+    ],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    tags: ["Pin Button", "Chibi", "Hologram", "Pins & Badges"],
   },
   {
     name: "Celana Kulot High-Waist Cream",
@@ -259,27 +342,74 @@ const RAW_PRODUCTS: SeedProduct[] = [
     tags: ["Sepatu Kerja", "Mules", "Heels"],
   },
   {
-    name: "Tote Bag Kanvas Kerja Harian",
-    brandSlug: "saku-co",
-    category: "wanita",
-    subcategory: "Tas",
-    price: 249000,
+    name: "Pin Badge Ilustrasi Olive Edition",
+    slug: "tote-bag-kanvas-kerja-harian-7",
+    brandSlug: "chibi-series",
+    category: "pria",
+    subcategory: "Aksesoris",
+    price: 18000,
     isNew: true,
-    isEco: true,
-    material: "Kanvas Katun 14oz Daur Ulang",
-    tags: ["Tote Bag", "Tas Kerja", "Eco Edit"],
+    image: "/orobiishop-product-tote-bag-kanvas-kerja-harian.jpg",
+    colors: [
+      { name: "Karakter Olive", hex: "#85876A" },
+      { name: "Karakter Pink", hex: "#E78AAA" },
+    ],
+    sizes: ["32 mm", "44 mm", "58 mm"],
+    variantLabel: "Karakter",
+    sizeLabel: "Diameter pin",
+    priceUnit: "per pcs",
+    sizeGuide: [
+      "32 mm — pin kecil dengan tampilan yang ringkas.",
+      "44 mm — ukuran sedang untuk ilustrasi yang lebih terlihat.",
+      "58 mm — ukuran besar agar detail karakter lebih menonjol.",
+    ],
+    material: "Logam dengan permukaan finishing ilustrasi",
+    description:
+      "Pin badge ilustrasi chibi edisi olive untuk memberi sentuhan personal pada tas, pouch, atau jaket. Harga tertera untuk satu pcs.",
+    careDetails: [
+      "Hindari terkena air dan bahan kimia secara langsung.",
+      "Lap permukaan pin dengan kain lembut dan kering.",
+      "Simpan di tempat sejuk dan kering agar ilustrasi tetap terjaga.",
+    ],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    tags: ["Pin Badge", "Ilustrasi Chibi", "Olive Edition", "Pins & Badges"],
   },
   {
-    name: "Blazer Oversized Oat",
-    brandSlug: "bumi-linen",
-    category: "wanita",
-    subcategory: "Pakaian",
-    price: 549000,
-    originalPrice: 699000,
+    name: "Pin Button Megan Pink Edition",
+    slug: "blazer-oversized-oat-8",
+    brandSlug: "pop-idol-series",
+    category: "pria",
+    subcategory: "Aksesoris",
+    price: 15000,
     isNew: true,
-    isEco: true,
-    material: "Linen Blend Daur Ulang",
-    tags: ["Blazer", "Outer", "Kantor"],
+    image: "/orobiishop-product-blazer-oversized-oat.jpg",
+    colors: [
+      { name: "Pink Edition", hex: "#E78AAA" },
+      { name: "Glossy Pink", hex: "#D97EAA" },
+    ],
+    sizes: ["32 mm", "44 mm", "58 mm"],
+    variantLabel: "Varian",
+    sizeLabel: "Diameter pin",
+    priceUnit: "per pcs",
+    sizeGuide: [
+      "32 mm — pin kecil dengan tampilan yang ringkas.",
+      "44 mm — ukuran sedang untuk ilustrasi yang lebih terlihat.",
+      "58 mm — ukuran besar agar detail karakter lebih menonjol.",
+    ],
+    material: "Pin button logam dengan permukaan glossy",
+    description:
+      "Pin button Megan Pink Edition untuk memberi sentuhan pop culture pada tas, pouch, atau jaket. Harga tertera untuk satu pcs.",
+    careDetails: [
+      "Hindari terkena air dan bahan kimia secara langsung.",
+      "Lap permukaan pin dengan kain lembut dan kering.",
+      "Simpan di tempat sejuk dan kering agar ilustrasi tetap terjaga.",
+    ],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    tags: ["Pin Button", "Megan", "Pink Edition", "Pins & Badges"],
   },
   {
     name: "Anting Geometris Lapis Emas 18K",
@@ -312,15 +442,44 @@ const RAW_PRODUCTS: SeedProduct[] = [
     tags: ["Sneakers", "Sepatu Santai"],
   },
   {
-    name: "Outer Kebaya Kontemporer Bordir",
-    brandSlug: "tenun-raya",
-    category: "wanita",
-    subcategory: "Batik",
-    price: 449000,
-    originalPrice: 529000,
+    name: "Die-Cut Sticker Chibi Casual & Princess Set",
+    slug: "outer-kebaya-kontemporer-bordir-12",
+    brandSlug: "chibi-sticker-series",
+    category: "sports",
+    subcategory: "Aksesoris",
+    price: 15000,
     isNew: true,
-    material: "Katun Paris & Renda Halus",
-    tags: ["Batik", "Kebaya", "Outer"],
+    image: "/orobiishop-product-outer-kebaya-kontemporer.jpg",
+    colors: [
+      { name: "Set Chibi Duo", hex: "#65527D" },
+      { name: "Vinyl Glossy", hex: "#E78AAA" },
+      { name: "Matte", hex: "#A38F85" },
+      { name: "Hologram", hex: "#B9A7D3" },
+    ],
+    sizes: ["± 5 cm", "± 7 cm", "± 9 cm"],
+    variantLabel: "Desain / finishing",
+    sizeLabel: "Tinggi stiker",
+    priceUnit: "per set (2 pcs)",
+    sizeGuide: [
+      "± 5 cm — tinggi tiap stiker sekitar 5 cm; lebar mengikuti bentuk potongan.",
+      "± 7 cm — tinggi tiap stiker sekitar 7 cm; lebar mengikuti bentuk potongan.",
+      "± 9 cm — tinggi tiap stiker sekitar 9 cm; lebar mengikuti bentuk potongan.",
+    ],
+    sizeGuideTitle: "Panduan Ukuran Stiker",
+    sizeGuideNote:
+      "Tinggi diukur dari bagian atas ke bawah tiap stiker; lebar mengikuti kontur potongan karakter.",
+    material: "Vinyl die-cut",
+    description:
+      "Set berisi dua stiker die-cut karakter chibi bergaya casual dan princess. Pilih ukuran tinggi stiker; lebar mengikuti bentuk masing-masing karakter. Harga tertera untuk satu set isi 2 pcs.",
+    careDetails: [
+      "Tempelkan pada permukaan yang bersih, kering, dan rata.",
+      "Hindari menggosok permukaan stiker secara berlebihan.",
+      "Untuk daya rekat optimal, tekan stiker merata setelah ditempel.",
+    ],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    tags: ["Die-Cut Sticker", "Chibi", "Casual", "Princess", "Set 2 Pcs"],
   },
 
   // PRIA (11 items)
@@ -347,14 +506,42 @@ const RAW_PRODUCTS: SeedProduct[] = [
     tags: ["Batik", "Batik Pria", "Kondangan"],
   },
   {
-    name: "Celana Chino Tapered Khaki",
-    brandSlug: "karsa-menswear",
-    category: "pria",
-    subcategory: "Pakaian",
-    price: 319000,
+    name: "Sticker Card Chibi Helmet Series — Set 3 Pcs",
+    slug: "celana-chino-tapered-khaki-15",
+    brandSlug: "chibi-sticker-series",
+    category: "wanita",
+    subcategory: "Aksesoris",
+    price: 25000,
     isNew: true,
-    material: "Cotton Stretch Twill",
-    tags: ["Chino", "Celana Pria"],
+    image: "/orobiishop-product-celana-chino-tapered-khaki.jpg",
+    colors: [
+      { name: "Vinyl Glossy", hex: "#E78AAA" },
+      { name: "Matte", hex: "#8D839E" },
+      { name: "Hologram", hex: "#B9A7D3" },
+    ],
+    sizes: ["± 5.5 × 8.5 cm"],
+    variantLabel: "Finishing",
+    sizeLabel: "Ukuran kartu",
+    priceUnit: "per set (3 pcs)",
+    sizeGuide: [
+      "Set berisi 3 kartu stiker karakter chibi berhelm dengan pose berbeda.",
+      "Ukuran tiap kartu sekitar 5.5 × 8.5 cm.",
+    ],
+    sizeGuideTitle: "Panduan Ukuran Sticker Card",
+    sizeGuideNote:
+      "Ukuran kartu diukur dari sisi ke sisi; toleransi potongan dapat bervariasi tipis.",
+    material: "Sticker card vinyl laminasi",
+    description:
+      "Set sticker card berisi tiga karakter chibi berhelm dengan pose berbeda. Tiap kartu berukuran sekitar 5.5 × 8.5 cm. Harga tertera untuk satu set isi 3 pcs.",
+    careDetails: [
+      "Tempelkan pada permukaan yang bersih, kering, dan rata.",
+      "Hindari menekuk kartu atau menggosok lapisan laminasinya.",
+      "Simpan di tempat kering dan jauh dari panas berlebih.",
+    ],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    tags: ["Sticker Card", "Chibi Helmet", "Sticker Pack", "Set 3 Pcs"],
   },
   {
     name: "Sneakers Kulit Minimalis Pria",
@@ -379,15 +566,42 @@ const RAW_PRODUCTS: SeedProduct[] = [
     tags: ["Kaos Pria", "Eco Edit", "Basic"],
   },
   {
-    name: "Jaket Harrington Anti-Air",
-    brandSlug: "karsa-menswear",
-    category: "pria",
-    subcategory: "Pakaian",
-    price: 499000,
-    originalPrice: 629000,
+    name: "Die-Cut Sticker Sage Hands Illustration",
+    slug: "jaket-harrington-anti-air-18",
+    brandSlug: "illustration-series",
+    category: "sports",
+    subcategory: "Aksesoris",
+    price: 15000,
     isNew: true,
-    material: "Nilon Ripstop Water-Repellent",
-    tags: ["Jaket Pria", "Outer"],
+    image: "/orobiishop-product-jaket-harrington-anti-air.jpg",
+    colors: [
+      { name: "Vinyl Glossy", hex: "#88A878" },
+      { name: "Matte", hex: "#6F8964" },
+      { name: "Hologram", hex: "#AFC59A" },
+    ],
+    sizes: ["± 6 cm", "± 8 cm"],
+    variantLabel: "Finishing",
+    sizeLabel: "Tinggi stiker",
+    priceUnit: "per pcs",
+    sizeGuide: [
+      "± 6 cm — tinggi stiker sekitar 6 cm; lebar mengikuti bentuk ilustrasi.",
+      "± 8 cm — tinggi stiker sekitar 8 cm; lebar mengikuti bentuk ilustrasi.",
+    ],
+    sizeGuideTitle: "Panduan Ukuran Stiker",
+    sizeGuideNote:
+      "Tinggi diukur dari bagian atas ke bawah ilustrasi; lebar mengikuti kontur potongan die-cut.",
+    material: "Vinyl die-cut",
+    description:
+      "Sticker die-cut Sage Hands dengan ilustrasi grafis hijau sage. Cocok untuk menghias laptop, notebook, atau casing. Harga tertera untuk satu pcs.",
+    careDetails: [
+      "Tempelkan pada permukaan yang bersih, kering, dan rata.",
+      "Hindari menggosok permukaan stiker secara berlebihan.",
+      "Untuk daya rekat optimal, tekan stiker merata setelah ditempel.",
+    ],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    tags: ["Die-Cut Sticker", "Sage Hands", "Illustration", "Stickers"],
   },
   {
     name: "Loafers Penny Suede Coklat",
@@ -426,6 +640,7 @@ const RAW_PRODUCTS: SeedProduct[] = [
     price: 269000,
     isNew: true,
     isEco: true,
+    image: "/orobiishop-product-kemeja-linen-resort.jpg",
     material: "100% Linen Alami",
     tags: ["Kemeja Linen", "Santai", "Eco Edit"],
   },
@@ -923,6 +1138,7 @@ const COLOR_PRESETS: Record<string, { name: string; hex: string }[]> = {
 };
 
 function getSizesForProduct(p: SeedProduct): string[] {
+  if (p.sizes) return p.sizes;
   if (p.subcategory === "Sepatu") {
     return p.category === "anak"
       ? ["28", "30", "32", "34", "36"]
@@ -942,12 +1158,12 @@ export const PRODUCTS: Product[] = RAW_PRODUCTS.flatMap((item, idx): Product[] =
 
   const brand = BRANDS.find((b) => b.slug === item.brandSlug) ?? BRANDS[0];
   const id = `prd-${String(idx + 1).padStart(3, "0")}`;
-  const slug = `${item.name
+  const slug = item.slug ?? `${item.name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")}-${idx + 1}`;
-  const rating = Number((4.4 + ((idx * 7) % 6) * 0.1).toFixed(1));
-  const reviewCount = 12 + ((idx * 13) % 85);
+  const rating = item.rating ?? Number((4.4 + ((idx * 7) % 6) * 0.1).toFixed(1));
+  const reviewCount = item.reviewCount ?? 12 + ((idx * 13) % 85);
   const stock = 8 + ((idx * 5) % 42);
 
   return [{
@@ -960,12 +1176,14 @@ export const PRODUCTS: Product[] = RAW_PRODUCTS.flatMap((item, idx): Product[] =
     subcategory: item.subcategory,
     price: item.price,
     originalPrice: item.originalPrice,
-    images: [
-      `https://picsum.photos/seed/kainku-${id}-a/600/800`,
-      `https://picsum.photos/seed/kainku-${id}-b/600/800`,
-      `https://picsum.photos/seed/kainku-${id}-c/600/800`,
-    ],
-    colors: COLOR_PRESETS[item.category] ?? COLOR_PRESETS.wanita,
+    images: item.image
+      ? [item.image]
+      : [
+          `https://picsum.photos/seed/kainku-${id}-a/600/800`,
+          `https://picsum.photos/seed/kainku-${id}-b/600/800`,
+          `https://picsum.photos/seed/kainku-${id}-c/600/800`,
+        ],
+    colors: item.colors ?? COLOR_PRESETS[item.category] ?? COLOR_PRESETS.wanita,
     sizes: getSizesForProduct(item),
     stock,
     rating,
@@ -974,15 +1192,23 @@ export const PRODUCTS: Product[] = RAW_PRODUCTS.flatMap((item, idx): Product[] =
     isBestSeller: item.isBestSeller,
     isEco: item.isEco,
     isLimitedEdition: item.isLimitedEdition,
+    variantLabel: item.variantLabel,
+    sizeLabel: item.sizeLabel,
+    priceUnit: item.priceUnit,
+    sizeGuide: item.sizeGuide,
+    sizeGuideTitle: item.sizeGuideTitle,
+    sizeGuideNote: item.sizeGuideNote,
     material: item.material,
-    description: `${item.name} dari ${brand.name} dirancang untuk kenyamanan maksimal dengan sentuhan estetika modern. Menggunakan ${item.material.toLowerCase()} yang ringan dan tahan lama untuk menunjang aktivitas harian maupun acara spesial Anda.`,
-    careDetails: [
+    description:
+      item.description ??
+      `${item.name} dari ${brand.name} dirancang untuk kenyamanan maksimal dengan sentuhan estetika modern. Menggunakan ${item.material.toLowerCase()} yang ringan dan tahan lama untuk menunjang aktivitas harian maupun acara spesial Anda.`,
+    careDetails: item.careDetails ?? [
       `Material utama: ${item.material}`,
       "Cuci lembut dengan suhu air maksimal 30°C atau lap dengan kain lembap untuk aksesori.",
       "Hindari pemutih dan pengering bersuhu tinggi.",
       "Simpan di tempat sejuk dan kering agar bentuk tetap terjaga.",
     ],
-    reviews: [
+    reviews: item.reviews ?? [
       {
         id: `rev-${id}-1`,
         author: "Nadia Putri",
@@ -1012,9 +1238,9 @@ export const HERO_SLIDES = [
   {
     id: "slide-1",
     badge: "KOLEKSI TERBARU 2026",
-    title: "Siluet Tropis untuk Gaya Setiap Hari",
+    title: "Koleksi Pin & Stiker Orisinal untuk Ekspresimu",
     subtitle:
-      "Temukan kurasi linen, batik kontemporer, dan modest wear dari brand lokal terbaik.",
+      "Temukan pilihan pin button, stiker, dan pernak-pernik ilustrasi orisinal yang seru untuk tas, pouch, atau koleksi pribadimu.",
     ctaLabel: "Belanja Sekarang",
     ctaHref: "/kategori/wanita",
     image: "/orobiishop-hero-keychains.webp",
@@ -1024,19 +1250,18 @@ export const HERO_SLIDES = [
     badge: "BIG SALE HINGGA 50%",
     title: "Pekan Gaya & Promo Akhir Bulan",
     subtitle:
-      "Nikmati potongan langsung hingga Rp 300.000 dengan kode voucher OROBIISHOP15.",
+      "Nikmati diskon 15% untuk pin, stiker, dan keychain dengan kode voucher OROBIISHOP15.",
     ctaLabel: "Lihat Promo",
     ctaHref: "/promo",
     image: "/orobiishop-hero-pins.webp",
   },
   {
     id: "slide-3",
-    badge: "ECO EDIT • CONSCIOUS",
-    title: "Fashion Berkelanjutan dari Serat Alam",
-    subtitle:
-      "Pilihan pakaian katun organik, linen daur ulang, dan skincare ramah lingkungan.",
-    ctaLabel: "Jelajahi Eco Edit",
-    ctaHref: "/cari?eco=true",
+    badge: "Sia saha ini?",
+    title: "Owh ini ceunah Agency slebew melebew",
+    subtitle: "cari tau tentang orang orang hebad ini",
+    ctaLabel: "HAYUUUKKK..",
+    ctaHref: "http://localhost:3000/thread#panduan-capsule-wardrobe-berkelanjutan",
     image: "/orobiishop-hero-team.webp",
   },
 ];
@@ -1053,45 +1278,54 @@ export const POPULAR_SEARCHES = [
 export const EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     slug: "padupadan-linen-untuk-iklim-tropis",
-    title: "5 Cara Padupadan Pakaian Linen Agar Tetap Rapi di Iklim Tropis",
-    category: "Gaya & Tips",
+    title: "5 Cara Mix & Match Pin dan Badge di Tas, Pouch, atau Jaket",
+    category: "Koleksi Pin",
     readTime: "4 menit baca",
     date: "22 Nov 2026",
     excerpt:
-      "Linen dikenal sejuk dan bernapas, namun mudah kusut. Simak trik memilih gramasi dan siluet yang tetap terlihat polished dari pagi hingga malam.",
-    image: "https://picsum.photos/seed/thread-linen/800/520",
+      "Pin button dan badge kreatif jadi cara paling praktis untuk memberi sentuhan personal pada barang harian tanpa terlihat berlebihan.",
+    image: "/orobiishop-editorial-pins.jpg",
     content: [
-      "Kain linen menjadi favorit di negara beriklim tropis seperti Indonesia karena sirkulasi udaranya yang sangat baik dan kemampuannya menyerap kelembapan dengan cepat.",
-      "Untuk tampilan kantor yang rapi, pilih blazer atau blouse berbahan linen-blend atau linen dengan gramasi di atas 180gsm agar jatuhnya lebih terstruktur.",
-      "Padukan atasan linen bernuansa netral seperti putih gading atau oat dengan celana kulot twill atau denim gelap untuk kontras tekstur yang elegan.",
+      "Pin button dan badge kreatif jadi cara paling praktis untuk memberi sentuhan personal pada barang harian tanpa terlihat berlebihan.",
+      "Untuk tampilan kasual ke kampus atau nongkrong, pasang satu atau dua pin karakter di bagian depan tote bag kanvas atau pouch serbaguna.",
+      "Padukan desain pin dengan warna dasar tas atau jaket yang kontras—seperti warna netral atau pastel—agar detail ilustrasinya langsung menonjol.",
     ],
   },
   {
     slug: "mengenal-batik-kontemporer-untuk-kerja",
-    title: "Mengenal Batik Kontemporer: Dari Ruang Rapat hingga Acara Santai",
-    category: "Warisan & Modern",
+    title: "Mengenal Stiker Vinyl & Die-Cut: Dari Laptop hingga Meja Belajar",
+    category: "Stiker & Ilustrasi",
     readTime: "5 menit baca",
     date: "18 Nov 2026",
     excerpt:
-      "Motif tradisional kini hadir dalam potongan modern seperti outer, midi dress, dan kemeja slim-fit yang mudah dipadukan dengan sneakers.",
-    image: "https://picsum.photos/seed/thread-batik/800/520",
+      "Stiker vinyl dan die-cut kini banyak dipakai bukan hanya untuk koleksi, tapi juga untuk menata casing laptop, tumbler, hingga sudut meja belajar.",
+    image: "/orobiishop-editorial-keychains.jpg",
     content: [
-      "Batik tidak lagi terbatas pada acara formal. Desainer lokal kini mengeksplorasi motif klasik seperti Parang dan Kawung dengan palet warna monokrom atau earth-tone.",
-      "Untuk gaya smart-casual, coba kenakan outer batik di atas kaos polos dan celana chino. Sentuhan ini langsung mengangkat penampilan tanpa terasa berlebihan.",
+      "Stiker vinyl dan die-cut kini banyak dipakai bukan hanya untuk koleksi, tapi juga untuk menata casing laptop, tumbler, hingga sudut meja belajar.",
+      "Untuk gaya meja kerja atau belajar yang rapi, susun beberapa stiker ilustrasi dengan tema senada dan beri jarak antar-stiker agar tidak terlalu penuh.",
     ],
   },
   {
     slug: "panduan-capsule-wardrobe-berkelanjutan",
-    title: "Membangun Capsule Wardrobe 15 Item yang Ramah Lingkungan",
-    category: "Eco Edit",
+    title: "Narava X Orobiishop Hebad Gurinjay Mantep Keren",
+    category: "Orang-Orang Coolyeah",
     readTime: "6 menit baca",
     date: "10 Nov 2026",
     excerpt:
-      "Kurangi limbah fashion dengan memilih 15 item esensial berkualitas tinggi yang bisa dikombinasikan menjadi puluhan gaya berbeda.",
-    image: "https://picsum.photos/seed/thread-capsule/800/520",
+      "Narava ialah kelompok hebad gurinjay anjay GG yang diwakili Niyaferuzia AE Cilandak hebad sehebad-hebadnya, ngalahin CEO perusahaan atas Unilever. Bersama Annisa pemilik orobi kalcer mereka ini CS banget chemistri +10000000000 sigma kerja bagus.",
+    image: "/orobiishop-editorial-community.jpeg",
+    boldTerms: [
+      "Niyaferuzia",
+      "Annisa",
+      "Hani",
+      "Andika",
+      "Ayesha",
+      "Zaina",
+      "Ryuu",
+    ],
     content: [
-      "Prinsip capsule wardrobe adalah kualitas di atas kuantitas. Mulailah dengan palet warna dasar yang saling melengkapi seperti hitam, putih gading, navy, dan terracotta.",
-      "Pastikan setiap item baru yang Anda beli dapat dipadukan dengan setidaknya tiga pakaian yang sudah ada di lemari Anda.",
+      "Narava ialah kelompok hebad gurinjay anjay GG yang diwakili Niyaferuzia AE Cilandak hebad sehebad-hebadnya, ngalahin CEO perusahaan atas Unilever. Bersama Annisa pemilik orobi kalcer mereka ini CS banget chemistri +10000000000 sigma kerja bagus.",
+      "Anggota Narava ada: Hani alias Hanirei (emo), Andika (Hexalab), Ayesha Dji (Osmo Hebad), Zaina alias Inuy (ketua kelas periode 10, amin motor Scoopy), dan Ryuu (koding bekasea).",
     ],
   },
 ];

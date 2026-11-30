@@ -60,7 +60,7 @@ export interface Product {
   subcategory: SubcategoryName;
   price: number;
   originalPrice?: number;
-  images: [string, string, ...string[]];
+  images: [string, ...string[]];
   colors: ProductColor[];
   sizes: string[];
   stock: number;
@@ -70,6 +70,12 @@ export interface Product {
   isBestSeller?: boolean;
   isEco?: boolean;
   isLimitedEdition?: boolean;
+  variantLabel?: string;
+  sizeLabel?: string;
+  priceUnit?: string;
+  sizeGuide?: string[];
+  sizeGuideTitle?: string;
+  sizeGuideNote?: string;
   description: string;
   careDetails: string[];
   material: string;
@@ -125,4 +131,5 @@ export interface EditorialArticle {
   excerpt: string;
   image: string;
   content: string[];
+  boldTerms?: string[];
 }
