@@ -85,12 +85,20 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
   const isStickerProduct = (item: Product) =>
     item.tags.some((tag) => tag.toLowerCase().includes("sticker"));
+  const isAccessoryMerchProduct = (item: Product) =>
+    item.tags.some((tag) =>
+      ["pin", "badge", "keychain", "ganci", "webbing"].some((keyword) =>
+        tag.toLowerCase().includes(keyword)
+      )
+    );
   const similarProducts = PRODUCTS.filter(
     (p) =>
       p.id !== product.id &&
       (isStickerProduct(product)
         ? isStickerProduct(p)
-        : p.category === product.category)
+        : isAccessoryMerchProduct(product)
+          ? isAccessoryMerchProduct(p)
+          : p.category === product.category)
   ).slice(0, 4);
 
   const recentlyViewedProducts = recentlyViewedIds
