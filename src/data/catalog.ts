@@ -217,6 +217,17 @@ export const BRANDS: Brand[] = [
     featured: false,
     origin: "Indonesia",
   },
+  {
+    slug: "orobiishop-originals",
+    name: "OROBIISHOP ORIGINALS",
+    tagline: "Aksesori Orisinal untuk Tas dan Outfit",
+    description:
+      "Koleksi aksesori dan merchandise orisinal Orobiishop untuk melengkapi gaya harian.",
+    logoText: "OROBIISHOP",
+    image: "/orobiishop-product-webbing-pin-ribbon-beads.png",
+    featured: false,
+    origin: "Indonesia",
+  },
 ];
 
 interface SeedProduct {
@@ -377,15 +388,40 @@ const RAW_PRODUCTS: SeedProduct[] = [
     tags: ["Pin Button", "Chibi Music Series", "Set 3 Pcs", "Pins & Badges"],
   },
   {
-    name: "Slingback Mules Kulit Sintetis",
-    brandSlug: "langkah-co",
-    category: "wanita",
-    subcategory: "Sepatu",
-    price: 329000,
-    originalPrice: 419000,
-    isBestSeller: true,
-    material: "Vegan Microfiber Leather",
-    tags: ["Sepatu Kerja", "Mules", "Heels"],
+    name: "Webbing Pin Ribbon & Beads",
+    slug: "slingback-mules-kulit-sintetis-6",
+    brandSlug: "orobiishop-originals",
+    category: "pria",
+    subcategory: "Aksesoris",
+    price: 13000,
+    isNew: true,
+    image: "/orobiishop-product-webbing-pin-ribbon-beads.png",
+    colors: [
+      { name: "Ribbon Star", hex: "#E84B5C" },
+      { name: "Brown Heart", hex: "#69493D" },
+    ],
+    sizes: ["1 Pcs"],
+    variantLabel: "Desain",
+    sizeLabel: "Isi",
+    priceUnit: "per pcs",
+    sizeGuideTitle: "Detail Webbing Pin",
+    sizeGuide: [
+      "Pilihan desain: Ribbon Star atau Brown Heart.",
+      "Ukuran fisik tidak dicantumkan pada materi produk.",
+    ],
+    sizeGuideNote: "Harga Rp13.000 berlaku untuk satu pcs.",
+    description:
+      "Aksesori webbing pin dari pita dekoratif, dihiasi beads dan charm. Tersedia dengan detail bintang merah atau hati biru; cocok untuk mempercantik tas atau outfit. Harga berlaku per pcs.",
+    careDetails: [
+      "Jaga pita dan hiasan beads tetap kering.",
+      "Hindari menarik atau menekuk bagian pita secara berlebihan.",
+      "Simpan terpisah dari benda tajam agar hiasan tetap rapi.",
+    ],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    material: "Pita webbing dekoratif, beads, dan charm",
+    tags: ["Webbing Pin", "Ribbon", "Beads", "Aksesori Tas"],
   },
   {
     name: "Pin Badge Ilustrasi Olive Edition",
